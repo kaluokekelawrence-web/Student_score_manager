@@ -14,3 +14,6 @@ venv/
 .vscode/
 .idea/
 .si.json
+
+#Build Artifacts
+*.egg-info/
