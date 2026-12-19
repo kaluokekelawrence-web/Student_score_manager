@@ -20,6 +20,7 @@ class GradingSystem:
         validate_value(value, label="Pass mark")
         self._pass_mark = value
 
+    
     def student_average(self, student: Student) -> float:
         """Calculate the average score for a student."""
         if not student.scores:
