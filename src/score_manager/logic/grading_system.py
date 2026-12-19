@@ -72,9 +72,8 @@ class GradingSystem:
         ranked_students = sorted(averages.items(), key=lambda item: item[1], reverse=True)
         return ranked_students
 
-    def summary(self, records: list[Student]) -> dict[Student, str]:
-        """Return a summary of each student's pass/fail status."""
-        if not records:
-            raise ValueError("No records available")
-        summary = {student: self.grade_status(student) for student in records}
+    def summary(self, records: list[Student]) -> dict[Student, tuple[float, str]]:
+        """Return a summary of each student's pass/fail status with their average score."""
+        require_records(records)
+        summary = {student: (self.student_average(student), self.grade_status(student)) for student in records}
         return summary
