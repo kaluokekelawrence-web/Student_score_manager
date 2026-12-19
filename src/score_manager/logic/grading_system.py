@@ -35,8 +35,6 @@ class GradingSystem:
     
     def grade_status(self, student: Student) -> str:
         """Return 'Passed' or 'Failed' based on the student's average score."""
-        if not student.scores:
-            raise ValueError("Score list cannot be empty")
         average = self.student_average(student)
         if average >= self.pass_mark:
             return "Passed"
