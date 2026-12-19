@@ -113,3 +113,13 @@ class Student:
             raise ValueError(f"Score {old_score} not found") from exc
 
         self._scores[index] = new_score
+
+    def delete_score(self, value: float) -> None:
+        """Delete the first occurrence of a score from the student's scores."""
+        if len(self._scores) == 0:
+            raise ValueError("No scores to delete")
+        self.validate_score(value)
+        try:
+            self._scores.remove(value)
+        except ValueError as exc:
+            raise ValueError(f"Score {value} not found") from exc    
