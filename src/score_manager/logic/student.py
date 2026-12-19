@@ -25,6 +25,13 @@ def _is_valid_name(value: str) -> bool:
 
     return has_letter
 
+def validate_value(value: float, label: str = "Score"):
+    """Raise TypeError if not a real number, ValueError if outside the allowed range."""
+    # bool is a subclass of int in Python, so True would pass isinstance(int) without this check
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{label} must be a number") 
+    if not MIN_SCORE <= value <= MAX_SCORE:
+        raise ValueError(f"{label} must be between {MIN_SCORE} and {MAX_SCORE}")
 
 class Student:
     """Represents a student with a validated name, ID, and list of scores."""
@@ -91,22 +98,13 @@ class Student:
 
     def add_score(self, value: float) -> None:
         """Validate a single score in [0, 100] and append it to the student's scores."""
-        self.validate_score(value)
+        validate_value(value)
         self._scores.append(value)
-
-
-    @staticmethod
-    def validate_score(value: float) -> None:
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise TypeError("Score must be a number") 
-        if not MIN_SCORE <= value <= MAX_SCORE:
-            raise ValueError(f"Score must be between {MIN_SCORE} and {MAX_SCORE}")
-
 
     def replace_score(self, old_score: float, new_score: float) -> None:
         """Replace the first occurrence of old_score with a new validated score."""
-        self.validate_score(old_score)
-        self.validate_score(new_score)
+        validate_value(old_score, "Old score")
+        validate_value(new_score, "New score")
         try:
             index = self._scores.index(old_score)
         except ValueError as exc:
@@ -118,7 +116,7 @@ class Student:
         """Delete the first occurrence of a score from the student's scores."""
         if len(self._scores) == 0:
             raise ValueError("No scores to delete")
-        self.validate_score(value)
+        validate_value(value, "Score to delete")
         try:
             self._scores.remove(value)
         except ValueError as exc:
