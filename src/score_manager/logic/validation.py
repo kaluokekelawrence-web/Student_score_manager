@@ -9,7 +9,3 @@ def validate_value(value: object, label: str = "Score")-> None:
     if not MIN_SCORE <= value <= MAX_SCORE:
         raise ValueError(f"{label} must be between {MIN_SCORE} and {MAX_SCORE}")
 
-def require_records(records: list) -> None:
-    """Raise ValueError if the records list is empty."""
-    if not records:
-        raise ValueError("No records available")
