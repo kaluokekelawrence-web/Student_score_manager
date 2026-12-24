@@ -72,4 +72,4 @@ class StudentRegistry:
         if cleaned_id not in self.students:
             raise ValueError("Student not found in the registry")
         student = self.students[cleaned_id]
-        student.name = new_name    
+        student.name = new_name
