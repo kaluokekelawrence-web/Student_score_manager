@@ -46,3 +46,29 @@ class InputHandler:
         passmark = InputHandler._get_float("passmark")
         InputHandler._validate_empty_input(passmark)
         return passmark
+
+    @staticmethod
+    def confirm_action(action: str) -> bool:
+        """Prompt the user to confirm an action."""
+        while True:
+            confirmation = input(f"Are you sure you want to {action}? (y/n): ").strip().lower()
+            if confirmation in ['y', 'yes']:
+                return True
+            elif confirmation in ['n', 'no']:
+                return False
+            else:
+                print("Invalid input. Please enter 'y' or 'n'.")
+
+    @staticmethod
+    def get_student_id_input() -> str:
+        """Prompt the user for a student ID and return it."""
+        student_id = input("Enter student ID: ").strip()
+        InputHandler._validate_empty_input(student_id)
+        return student_id
+
+    @staticmethod
+    def get_student_name_input() -> str:
+        """Prompt the user for a student name and return it."""
+        name = input("Enter student name: ").strip()
+        InputHandler._validate_empty_input(name)
+        return name
